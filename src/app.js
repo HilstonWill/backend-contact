@@ -95,34 +95,6 @@ function ownerEmailHtml({
   `;
 }
 
-function autoReplyHtml({ nombre, portfolioUrl }) {
-  return `
-  <div style="background:#eef2ff;padding:28px 12px;font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;">
-    <div style="max-width:700px;margin:0 auto 12px auto;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);">
-      <div style="padding:24px;background:
-        linear-gradient(135deg, rgba(255,255,255,.92), rgba(219,234,254,.92)),
-        url('${emailPattern}') center/cover no-repeat;
-        color:#0f172a;">
-        <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px;">Confirmacion</div>
-        <h1 style="margin:0;font-size:22px;line-height:1.3;">Contacto Confirmado</h1>
-      </div>
-    </div>
-    <div style="max-width:700px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(2,6,23,.35);">
-      <div style="padding:20px 24px;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#ffffff;">
-        <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9;margin-bottom:8px;">Confirmacion de contacto</div>
-        <h2 style="margin:0;font-size:23px;line-height:1.3;">Mensaje recibido correctamente</h2>
-      </div>
-      <div style="padding:22px 24px;line-height:1.7;font-size:15px;">
-        <p style="margin:0 0 12px 0;">Hola ${nombre},</p>
-        <p style="margin:0 0 12px 0;">Tu solicitud fue recibida con exito.</p>
-        <p style="margin:0 0 14px 0;">Te respondere por este mismo medio a la brevedad posible.</p>
-        <a href="${portfolioUrl}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;">Ver trabajos recientes</a>
-      </div>
-    </div>
-  </div>
-  `;
-}
-
 app.get("/api/health", (_req, res) => {
   res.status(200).json({ ok: true, service: "backend-contact" });
 });
@@ -197,10 +169,6 @@ app.post("/api/contact", async (req, res) => {
         to: cleanCorreo,
         subject: "Recibimos tu mensaje",
         text: `Hola ${cleanNombre}, recibimos tu mensaje correctamente. Te responderemos pronto.`,
-        html: autoReplyHtml({
-          nombre: safeNombre,
-          portfolioUrl: escapeHtml(portfolioUrl),
-        }),
       });
     }
 
