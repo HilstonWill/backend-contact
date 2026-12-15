@@ -52,11 +52,25 @@ function ownerHtml({ nombre, correo, mensaje }) {
 
 function autoReplyHtml({ nombre }) {
   return `
-    <div style="font-family:Arial,sans-serif;color:#1f2937;line-height:1.6">
-      <p>Hola ${nombre},</p>
-      <p>Recibí correctamente tu mensaje. Gracias por contactarme.</p>
-      <p>Te responderé por este mismo medio lo antes posible.</p>
-      <p>Saludos,<br>Hilston Will</p>
+    <div style="margin:0;background:#f3f6fb;padding:28px 14px;font-family:Arial,sans-serif;color:#1f2937;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
+        <tr>
+          <td style="background:#1d4ed8;padding:22px 26px;color:#ffffff;">
+            <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;">Hilston Will</div>
+            <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;font-weight:600;">Mensaje recibido</h1>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:26px;line-height:1.7;font-size:15px;">
+            <p style="margin:0 0 14px;">Hola ${nombre},</p>
+            <p style="margin:0 0 14px;">Recibí correctamente tu mensaje. Gracias por contactarme.</p>
+            <p style="margin:0 0 20px;">Te responderé por este mismo medio lo antes posible.</p>
+            <div style="border-top:1px solid #e5e7eb;padding-top:16px;color:#64748b;font-size:13px;">
+              Saludos,<br><strong style="color:#1f2937;">Hilston Will</strong>
+            </div>
+          </td>
+        </tr>
+      </table>
     </div>
   `;
 }
