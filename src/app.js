@@ -96,20 +96,36 @@ function ownerEmailHtml({
 }
 
 function autoReplyHtml({ nombre, mensaje, portfolioUrl }) {
-  // Correo simple y limpio (sin imágenes incrustadas, degradados ni fondos):
-  // así los filtros de spam lo tratan como un mensaje normal.
+  // Diseño con tablas y colores sólidos (sin degradados, imágenes incrustadas
+  // ni fondos): se ve bien en cualquier cliente y no activa filtros de spam.
   return `<!DOCTYPE html>
 <html lang="es">
-<body style="margin:0;padding:0;background:#ffffff;">
-  <div style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1f2937;">
-    <p style="margin:0 0 14px 0;">Hola${nombre ? " " + nombre : ""}:</p>
-    <p style="margin:0 0 14px 0;">Recibí tu mensaje y te responderé personalmente en las próximas 24 horas.</p>
-    <p style="margin:0 0 6px 0;">Esto fue lo que me escribiste:</p>
-    <blockquote style="margin:0 0 18px 0;padding:8px 14px;border-left:3px solid #d1d5db;color:#4b5563;">${mensaje}</blockquote>
-    <p style="margin:0 0 14px 0;">Si quieres añadir algo, solo responde a este correo.</p>
-    <p style="margin:0 0 14px 0;">Mientras tanto, puedes ver mis proyectos en <a href="${portfolioUrl}" style="color:#1d4ed8;">${portfolioUrl}</a>.</p>
-    <p style="margin:0;">Saludos,<br/>Hilston Will</p>
-  </div>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
+<body style="margin:0;padding:0;background:#eef2f7;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #dde3ec;border-radius:12px;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+        <tr><td style="background:#0f2a5c;border-radius:12px 12px 0 0;padding:22px 28px;">
+          <div style="font-size:13px;color:#bcd0f5;">Hilston Will · Desarrollador de software</div>
+          <div style="font-size:22px;font-weight:bold;color:#ffffff;margin-top:6px;">Recibí tu mensaje</div>
+        </td></tr>
+        <tr><td style="padding:26px 28px 8px 28px;font-size:15px;line-height:1.65;">
+          <p style="margin:0 0 14px 0;">Hola${nombre ? " " + nombre : ""}:</p>
+          <p style="margin:0 0 18px 0;">Gracias por escribirme. Leeré tu mensaje y te responderé personalmente en las próximas 24 horas.</p>
+          <p style="margin:0 0 6px 0;font-size:13px;color:#6b7280;">Tu mensaje</p>
+          <div style="margin:0 0 20px 0;padding:12px 16px;background:#f3f6fb;border-left:4px solid #2563eb;border-radius:4px;color:#374151;">${mensaje}</div>
+          <p style="margin:0 0 22px 0;">Si quieres añadir algo, solo responde a este correo.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#2563eb;border-radius:8px;">
+            <a href="${portfolioUrl}" style="display:inline-block;padding:11px 20px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">Ver mis proyectos</a>
+          </td></tr></table>
+        </td></tr>
+        <tr><td style="padding:22px 28px 26px 28px;font-size:14px;color:#4b5563;">
+          Saludos,<br/><strong style="color:#1f2937;">Hilston Will</strong>
+        </td></tr>
+      </table>
+      <p style="max-width:600px;margin:14px auto 0 auto;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#8a94a6;">Recibes este correo porque enviaste un mensaje desde el formulario de contacto de mi portafolio.</p>
+    </td></tr>
+  </table>
 </body>
 </html>`;
 }
