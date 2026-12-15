@@ -95,6 +95,25 @@ function ownerEmailHtml({
   `;
 }
 
+function autoReplyHtml({ nombre, mensaje, portfolioUrl }) {
+  // Correo simple y limpio (sin imágenes incrustadas, degradados ni fondos):
+  // así los filtros de spam lo tratan como un mensaje normal.
+  return `<!DOCTYPE html>
+<html lang="es">
+<body style="margin:0;padding:0;background:#ffffff;">
+  <div style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1f2937;">
+    <p style="margin:0 0 14px 0;">Hola${nombre ? " " + nombre : ""}:</p>
+    <p style="margin:0 0 14px 0;">Recibí tu mensaje y te responderé personalmente en las próximas 24 horas.</p>
+    <p style="margin:0 0 6px 0;">Esto fue lo que me escribiste:</p>
+    <blockquote style="margin:0 0 18px 0;padding:8px 14px;border-left:3px solid #d1d5db;color:#4b5563;">${mensaje}</blockquote>
+    <p style="margin:0 0 14px 0;">Si quieres añadir algo, solo responde a este correo.</p>
+    <p style="margin:0 0 14px 0;">Mientras tanto, puedes ver mis proyectos en <a href="${portfolioUrl}" style="color:#1d4ed8;">${portfolioUrl}</a>.</p>
+    <p style="margin:0;">Saludos,<br/>Hilston Will</p>
+  </div>
+</body>
+</html>`;
+}
+
 app.get("/api/health", (_req, res) => {
   res.status(200).json({ ok: true, service: "backend-contact" });
 });
@@ -164,19 +183,24 @@ app.post("/api/contact", async (req, res) => {
     });
 
     if (autoReplyEnabled) {
-      await transporter.sendMail({
-        from: { name: "Hilston Will", address: fromEmail },
-        to: cleanCorreo,
-        subject: "Recibimos tu mensaje",
-        text: `Hola ${cleanNombre},
-
-Recibí correctamente tu mensaje. Gracias por contactarme.
-
-Te responderé por este mismo medio lo antes posible.
-
-Saludos,
-Hilston Will`,
-      });
+      // Un fallo en la confirmación no debe hacer fallar el envío principal.
+      try {
+        await transporter.sendMail({
+          from: { name: "Hilston Will", address: fromEmail },
+          to: cleanCorreo,
+          replyTo: toEmail,
+          subject: `Recibí tu mensaje, ${cleanNombre === "No especificado" ? "gracias" : cleanNombre}`,
+          text: `Hola${cleanNombre === "No especificado" ? "" : " " + cleanNombre}:\n\nRecibí tu mensaje y te responderé personalmente en las próximas 24 horas.\n\nEsto fue lo que me escribiste:\n\n${cleanMensaje}\n\nSi quieres añadir algo, solo responde a este correo.\nMientras tanto, puedes ver mis proyectos en ${portfolioUrl}\n\nSaludos,\nHilston Will`,
+          html: autoReplyHtml({
+            nombre: cleanNombre === "No especificado" ? "" : safeNombre,
+            mensaje: safeMensaje,
+            portfolioUrl: escapeHtml(portfolioUrl),
+          }),
+          headers: { "Auto-Submitted": "auto-replied" },
+        });
+      } catch (err) {
+        console.error("Error enviando la confirmación:", err);
+      }
     }
 
     return res.status(200).json({
