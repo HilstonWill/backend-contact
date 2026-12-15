@@ -195,12 +195,21 @@ app.post("/api/contact", async (req, res) => {
       await transporter.sendMail({
         from: { name: "Hilston Developer", address: fromEmail },
         to: cleanCorreo,
-        subject: "Recibimos tu mensaje",
-        text: `Hola ${cleanNombre}, recibimos tu mensaje correctamente. Te responderemos pronto.`,
-        html: autoReplyHtml({
-          nombre: safeNombre,
-          portfolioUrl: escapeHtml(portfolioUrl),
-        }),
+        subject: "Confirmación de recepción de tu mensaje",
+        text: `========================================
+        HILSTON WILL · CONTACTO
+========================================
+
+Hola ${cleanNombre},
+
+Recibí correctamente tu mensaje. Gracias por contactarme.
+
+Te responderé por este mismo medio lo antes posible.
+
+----------------------------------------
+Saludos,
+Hilston Will
+========================================`,
       });
     }
 
